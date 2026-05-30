@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ACTIVO // Estrategia Publicitaria</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Syne:wght@600;700;800&family=Archivo:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap');
+:root{
+  --paper:#e8edeb;--card:#ffffff;--ink:#07130f;
+  --blue:#1f3dff;--green:#02b884;--muted:#566860;--shadow:#07130f;
+}
+*{box-sizing:border-box;}
+body{
+  margin:0;font-family:'Archivo',sans-serif;color:var(--ink);background:var(--paper);
+  background-image:linear-gradient(rgba(7,19,15,.045) 1px,transparent 1px),linear-gradient(90deg,rgba(7,19,15,.045) 1px,transparent 1px);
+  background-size:34px 34px;min-height:100vh;padding:36px 22px 100px;
+}
+.wrap{max-width:920px;margin:0 auto;}
+.tag{display:inline-block;background:var(--ink);color:var(--paper);font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:2px;text-transform:uppercase;padding:8px 14px;font-weight:700;}
+h1{font-family:'Syne',sans-serif;font-weight:800;font-size:clamp(40px,8.2vw,82px);line-height:.9;letter-spacing:-.02em;text-transform:uppercase;margin:22px 0 16px;}
+h1 .hl{background:var(--green);padding:0 10px;box-decoration-break:clone;-webkit-box-decoration-break:clone;}
+.sub{color:var(--muted);font-size:17px;max-width:560px;line-height:1.45;font-weight:500;}
+.byline{display:inline-flex;align-items:center;gap:8px;margin-top:18px;font-family:'JetBrains Mono',monospace;font-size:12px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:var(--ink);border:2.5px solid var(--ink);background:#fff;padding:7px 13px;box-shadow:4px 4px 0 var(--blue);}
+.byline::before{content:'';width:11px;height:11px;background:var(--green);border:2px solid var(--ink);display:inline-block;}
+.card{background:var(--card);border:3px solid var(--ink);box-shadow:7px 7px 0 var(--shadow);padding:26px;margin-top:36px;}
+.label{font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:1.5px;text-transform:uppercase;color:var(--ink);margin-bottom:9px;display:block;font-weight:700;}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:16px;}
+input,textarea{width:100%;background:var(--paper);border:2.5px solid var(--ink);color:var(--ink);font-family:'Archivo',sans-serif;font-size:15px;font-weight:500;padding:13px 14px;outline:none;line-height:1.5;border-radius:0;transition:box-shadow .12s,background .12s;}
+textarea{resize:vertical;min-height:86px;}
+input:focus,textarea:focus{background:#fff;box-shadow:4px 4px 0 var(--blue);}
+input::placeholder,textarea::placeholder{color:var(--muted);}
+.spacer{margin-top:22px;}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;}
+.obj-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;}
+.fmt{text-align:left;cursor:pointer;background:#fff;border:2.5px solid var(--ink);padding:14px;color:var(--ink);transition:transform .1s,box-shadow .1s,background .12s;font-family:'Archivo',sans-serif;}
+.fmt:hover{transform:translate(-2px,-2px);box-shadow:4px 4px 0 var(--ink);}
+.fmt.on{background:var(--blue);color:#fff;box-shadow:4px 4px 0 var(--ink);}
+.fmt-name{font-weight:700;font-size:15px;}
+.fmt-desc{font-size:12px;opacity:.85;margin-top:5px;}
+.obj{cursor:pointer;background:#fff;border:2.5px solid var(--ink);padding:12px 11px;text-align:left;transition:transform .1s,box-shadow .1s,background .12s;color:var(--ink);font-family:'Archivo',sans-serif;}
+.obj:hover{transform:translate(-2px,-2px);box-shadow:3px 3px 0 var(--ink);}
+.obj.on{background:var(--green);box-shadow:3px 3px 0 var(--ink);}
+.obj-name{font-weight:700;font-size:13.5px;}
+.obj-desc{font-size:11.5px;color:var(--muted);margin-top:3px;}
+.obj.on .obj-desc{color:#063d2d;}
+.row{display:flex;flex-wrap:wrap;gap:26px;margin-top:24px;}
+.chips{display:flex;flex-wrap:wrap;gap:9px;}
+.chip{cursor:pointer;background:#fff;border:2px solid var(--ink);color:var(--ink);padding:7px 14px;font-size:13px;font-weight:600;font-family:'JetBrains Mono',monospace;transition:transform .1s,background .12s,color .12s;}
+.chip:hover{transform:translate(-1px,-1px);}
+.chip.on{background:var(--ink);color:var(--paper);}
+.btn{margin-top:28px;width:100%;cursor:pointer;border:3px solid var(--ink);background:var(--blue);color:#fff;font-family:'Syne',sans-serif;font-weight:800;font-size:17px;text-transform:uppercase;letter-spacing:.5px;padding:17px;display:flex;align-items:center;justify-content:center;gap:10px;box-shadow:6px 6px 0 var(--ink);transition:transform .1s,box-shadow .1s;border-radius:0;}
+.btn:hover{transform:translate(3px,3px);box-shadow:3px 3px 0 var(--ink);}
+.btn:disabled{opacity:.7;cursor:wait;transform:none;box-shadow:6px 6px 0 var(--ink);}
+.err{display:flex;align-items:center;gap:9px;color:#fff;background:#d92020;border:2.5px solid var(--ink);font-size:14px;font-weight:600;margin-top:16px;padding:11px 14px;}
+.spin{width:16px;height:16px;border:3px solid rgba(255,255,255,.35);border-top-color:#fff;border-radius:50%;animation:sp .7s linear infinite;display:inline-block;vertical-align:middle;}
+@keyframes sp{to{transform:rotate(360deg);}}
+.out{margin-top:46px;animation:fade .4s ease both;}
+@keyframes fade{from{opacity:0;transform:translateY(14px);}to{opacity:1;transform:none;}}
+.rhead{border-bottom:3px solid var(--ink);padding-bottom:24px;}
+.rtitle{font-family:'Syne',sans-serif;font-weight:800;font-size:clamp(28px,5vw,46px);line-height:.95;text-transform:uppercase;letter-spacing:-.01em;}
+.concept{color:var(--ink);font-size:17px;line-height:1.5;margin-top:14px;max-width:660px;font-weight:500;}
+.rmeta{font-family:'JetBrains Mono',monospace;font-size:12px;color:#fff;background:var(--ink);display:inline-block;padding:6px 11px;margin-top:16px;letter-spacing:1px;}
+.sech{font-family:'JetBrains Mono',monospace;font-size:13px;letter-spacing:2px;text-transform:uppercase;color:var(--ink);font-weight:700;margin:40px 0 18px;display:flex;align-items:center;gap:12px;}
+.sech::after{content:'';flex:1;height:3px;background:var(--ink);}
+.why{background:var(--green);border:3px solid var(--ink);box-shadow:6px 6px 0 var(--ink);padding:22px 24px;}
+.why-h{font-family:'Syne',sans-serif;font-weight:800;font-size:16px;text-transform:uppercase;color:#063d2d;margin-bottom:11px;letter-spacing:.5px;}
+.why-body{font-size:16px;line-height:1.55;color:#062c20;font-weight:500;}
+.strat-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:16px;}
+.strat{background:#fff;border:2.5px solid var(--ink);box-shadow:4px 4px 0 var(--ink);padding:18px;}
+.strat-h{font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:1.5px;text-transform:uppercase;color:var(--blue);margin-bottom:10px;font-weight:700;}
+.strat-body{font-size:14.5px;line-height:1.55;color:var(--ink);font-weight:500;}
+.strat.full{grid-column:1/-1;}
+.scene{background:#fff;border:3px solid var(--ink);box-shadow:6px 6px 0 var(--ink);padding:24px;margin-top:22px;position:relative;}
+.stop{display:flex;align-items:flex-start;justify-content:space-between;gap:14px;flex-wrap:wrap;}
+.num{font-family:'JetBrains Mono',monospace;font-size:13px;color:#fff;background:var(--blue);padding:5px 10px;font-weight:700;letter-spacing:1px;}
+.role{font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--blue);margin-left:9px;text-transform:uppercase;font-weight:700;}
+.sname{font-family:'Syne',sans-serif;font-weight:800;font-size:23px;text-transform:uppercase;margin-top:11px;line-height:1;}
+.time{font-family:'JetBrains Mono',monospace;font-size:12px;color:var(--muted);font-weight:600;}
+.plano{font-family:'JetBrains Mono',monospace;font-size:12px;color:var(--ink);border:2px solid var(--ink);padding:4px 10px;display:inline-block;margin-top:8px;font-weight:600;}
+.script{background:var(--paper);padding:15px 16px;margin-top:16px;border-left:5px solid var(--blue);font-size:15px;line-height:1.55;color:var(--ink);font-weight:500;}
+.block{margin-top:20px;}
+.block-h{font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:1.5px;text-transform:uppercase;color:var(--muted);margin-bottom:11px;font-weight:700;}
+.opt{background:var(--paper);border:2px solid var(--ink);padding:11px 13px;font-size:14px;line-height:1.45;display:flex;gap:11px;align-items:flex-start;margin-bottom:9px;font-weight:500;}
+.opt-n{font-family:'JetBrains Mono',monospace;color:#fff;background:var(--ink);padding:1px 7px;font-size:12px;font-weight:700;flex-shrink:0;}
+.anim{font-size:14.5px;line-height:1.55;color:var(--ink);background:#e4e9ff;border:2px solid var(--blue);padding:13px 15px;font-weight:500;}
+.audio{font-size:14px;color:var(--ink);line-height:1.5;font-weight:500;}
+.foot{text-align:center;margin-top:44px;}
+.redo{cursor:pointer;background:#fff;border:3px solid var(--ink);color:var(--ink);padding:13px 24px;font-family:'Syne',sans-serif;font-weight:800;font-size:14px;text-transform:uppercase;box-shadow:5px 5px 0 var(--ink);transition:transform .1s,box-shadow .1s;}
+.redo:hover{transform:translate(3px,3px);box-shadow:2px 2px 0 var(--ink);}
+@media(max-width:680px){.obj-grid{grid-template-columns:repeat(2,1fr);}}
+@media(max-width:560px){.two,.grid,.strat-grid{grid-template-columns:1fr;}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="tag">▶ BRIEF // ESTRATEGIA // STORYBOARD</div>
+  <h1>Tu activo publicitario, con <span class="hl">estrategia</span> detrás.</h1>
+  <p class="sub">Dime qué vendes, a quién y tu objetivo. Analizo por qué tu idea es la mejor forma de aterrizarla en ese público y te devuelvo el storyboard para verla tangible.</p>
+  <div class="byline">By Sthefan Borace</div>
+
+  <div class="card">
+    <div class="two">
+      <div><label class="label">Qué vendes</label><input id="producto" placeholder="Producto, servicio o marca..."></div>
+      <div><label class="label">A quién (público)</label><input id="audiencia" placeholder="Ej: mujeres 25-35, urbanas, fitness..."></div>
+    </div>
+    <div class="spacer"><label class="label">Tu idea de contenido</label><textarea id="idea" placeholder="Cuéntame la idea que tienes en la cabeza, aunque esté a medias..."></textarea></div>
+    <div class="spacer"><label class="label">Objetivo de la pieza</label><div class="obj-grid" id="objetivos"></div></div>
+    <div class="spacer"><label class="label">Formato</label><div class="grid" id="formatos"></div></div>
+    <div class="row">
+      <div><label class="label">Tono</label><div class="chips" id="tonos"></div></div>
+      <div><label class="label">Duración</label><div class="chips" id="duraciones"></div></div>
+    </div>
+    <button class="btn" id="gen"><span id="genlabel">✦ Generar estrategia + storyboard</span></button>
+    <div class="err" id="err" style="display:none"></div>
+  </div>
+
+  <div id="out"></div>
+</div>
+
+<script>
+// ====== CONFIG ======
+// Dentro de Claude funciona directo. Para producción (repo desplegado), apunta
+// esto a TU backend que añade tu API key de Anthropic (nunca pongas la key en el front).
+const API_ENDPOINT = "https://api.anthropic.com/v1/messages";
+
+const FORMATOS=[{id:"video_corto",label:"Video corto",desc:"Reel / TikTok / Short"},{id:"podcast",label:"Podcast",desc:"Audio o video-podcast"},{id:"campana",label:"Campaña",desc:"Spot publicitario"}];
+const OBJETIVOS=[{id:"awareness",label:"Awareness",desc:"Que me conozcan"},{id:"consideracion",label:"Consideración",desc:"Que me evalúen"},{id:"ventas",label:"Cerrar ventas",desc:"Conversión directa"},{id:"lanzamiento",label:"Lanzamiento",desc:"Producto nuevo"},{id:"fidelizacion",label:"Fidelización",desc:"Recompra / comunidad"}];
+const TONOS=["Emocional","Divertido","Épico","Minimalista","Lujoso","Cercano","Misterioso","Aspiracional"];
+const DURACIONES=["15s","30s","60s","2-3 min","5+ min"];
+
+const state={formato:"campana",objetivo:"awareness",tono:"Emocional",duracion:"30s"};
+function esc(s){return String(s==null?"":s).replace(/[&<>]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;"}[c]));}
+
+function renderFormatos(){document.getElementById("formatos").innerHTML=FORMATOS.map(f=>`<button class="fmt ${state.formato===f.id?'on':''}" data-id="${f.id}"><div class="fmt-name">${f.label}</div><div class="fmt-desc">${f.desc}</div></button>`).join("");
+  document.querySelectorAll("#formatos .fmt").forEach(b=>b.onclick=()=>{state.formato=b.dataset.id;renderFormatos();});}
+function renderObjetivos(){document.getElementById("objetivos").innerHTML=OBJETIVOS.map(o=>`<button class="obj ${state.objetivo===o.id?'on':''}" data-id="${o.id}"><div class="obj-name">${o.label}</div><div class="obj-desc">${o.desc}</div></button>`).join("");
+  document.querySelectorAll("#objetivos .obj").forEach(b=>b.onclick=()=>{state.objetivo=b.dataset.id;renderObjetivos();});}
+function renderChips(elId,arr,key){document.getElementById(elId).innerHTML=arr.map(v=>`<button class="chip ${state[key]===v?'on':''}" data-v="${v}">${v}</button>`).join("");
+  document.querySelectorAll("#"+elId+" .chip").forEach(b=>b.onclick=()=>{state[key]=b.dataset.v;renderChips(elId,arr,key);});}
+renderFormatos();renderObjetivos();renderChips("tonos",TONOS,"tono");renderChips("duraciones",DURACIONES,"duracion");
+
+const btn=document.getElementById("gen"),genlabel=document.getElementById("genlabel"),errEl=document.getElementById("err");
+
+btn.onclick=async()=>{
+  const producto=document.getElementById("producto").value.trim();
+  const audiencia=document.getElementById("audiencia").value.trim();
+  const idea=document.getElementById("idea").value.trim();
+  if(!producto||!audiencia||!idea){errEl.style.display="flex";errEl.textContent="⚠ Completa qué vendes, a quién y tu idea.";return;}
+  errEl.style.display="none";
+  btn.disabled=true;genlabel.innerHTML='<span class="spin"></span> Analizando y creando...';
+  document.getElementById("out").innerHTML="";
+
+  const fmt=FORMATOS.find(f=>f.id===state.formato),obj=OBJETIVOS.find(o=>o.id===state.objetivo);
+  const prompt=`Eres un director creativo y estratega publicitario senior. Recibes un brief y devuelves una estrategia creativa fundamentada + un storyboard accionable. Cada decisión visual responde al objetivo de negocio y al público.
+
+BRIEF:
+- QUÉ SE VENDE: "${producto}"
+- PÚBLICO OBJETIVO: "${audiencia}"
+- OBJETIVO: ${obj.label} (${obj.desc})
+- IDEA DEL CLIENTE: "${idea}"
+- FORMATO: ${fmt.label} (${fmt.desc})
+- TONO: ${state.tono}
+- DURACIÓN: ${state.duracion}
+
+Analiza con criterio estratégico por qué esta idea aterriza en ESE público para cumplir ESE objetivo y cómo llevarla al mejor terreno creativo. Luego entrega el storyboard escena por escena.
+
+Responde ÚNICAMENTE con un objeto JSON válido, sin texto antes ni después, sin markdown, sin backticks:
+{
+ "titulo":"nombre del concepto creativo, corto y memorable",
+ "concepto":"1-2 frases con la gran idea",
+ "duracion_estimada":"duración total estimada",
+ "estrategia":{
+  "insight":"el insight humano del público que activa esta idea",
+  "angulo":"el ángulo creativo elegido y por qué encaja con el tono",
+  "porque_funciona":"explicación estratégica concreta de por qué esta idea es la mejor forma de aterrizar el mensaje en este público para lograr el objetivo. Específico, no genérico.",
+  "mensaje_clave":"la única cosa que el público debe recordar",
+  "cta":"llamada a la acción alineada al objetivo ${obj.label}",
+  "kpi":"qué métrica indica que la pieza funcionó"
+ },
+ "escenas":[{"numero":1,"nombre":"...","tiempo":"0-5s","guion":"...","tipo_plano":"...","rol_estrategico":"gancho/problema/demo/prueba social/cierre","opciones_visuales":["op1","op2","op3"],"animacion":"cómo se animaría/movería (mockup)","audio":"música o sfx"}]
+}
+Genera entre 3 y 6 escenas. La última materializa el CTA. Concreto, visual y estratégico.`;
+
+  try{
+    const res=await fetch(API_ENDPOINT,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({model:"claude-sonnet-4-20250514",max_tokens:4000,messages:[{role:"user",content:prompt}]})});
+    const data=await res.json();
+    const text=data.content.filter(i=>i.type==="text").map(i=>i.text).join("\n");
+    const clean=text.replace(/\`\`\`json|\`\`\`/g,"").trim();
+    const r=JSON.parse(clean.slice(clean.indexOf("{"),clean.lastIndexOf("}")+1));
+    renderResult(r,fmt,obj);
+  }catch(e){errEl.style.display="flex";errEl.textContent="⚠ Algo falló al generar. Intenta de nuevo o ajusta tu brief.";}
+  finally{btn.disabled=false;genlabel.textContent="✦ Generar otra versión";}
+};
+
+function pad(n){return String(n).padStart(2,"0");}
+function renderResult(r,fmt,obj){
+  const e=r.estrategia||{};
+  let html=`<div class="out"><div class="rhead"><div class="rtitle">${esc(r.titulo)}</div><p class="concept">${esc(r.concepto)}</p><div class="rmeta">◷ ${esc(r.duracion_estimada)} · ${esc(fmt.label)} · OBJETIVO: ${esc(obj.label)}</div></div>`;
+  html+=`<div class="sech">// ESTRATEGIA</div>`;
+  if(e.porque_funciona)html+=`<div class="why"><div class="why-h">→ Por qué esta idea funciona</div><div class="why-body">${esc(e.porque_funciona)}</div></div>`;
+  html+=`<div class="strat-grid">`;
+  if(e.insight)html+=`<div class="strat"><div class="strat-h">[ Insight del público ]</div><div class="strat-body">${esc(e.insight)}</div></div>`;
+  if(e.angulo)html+=`<div class="strat"><div class="strat-h">[ Ángulo creativo ]</div><div class="strat-body">${esc(e.angulo)}</div></div>`;
+  if(e.mensaje_clave)html+=`<div class="strat"><div class="strat-h">[ Mensaje clave ]</div><div class="strat-body">${esc(e.mensaje_clave)}</div></div>`;
+  if(e.cta)html+=`<div class="strat"><div class="strat-h">[ Llamada a la acción ]</div><div class="strat-body">${esc(e.cta)}</div></div>`;
+  if(e.kpi)html+=`<div class="strat full"><div class="strat-h">[ Cómo medir el éxito ]</div><div class="strat-body">${esc(e.kpi)}</div></div>`;
+  html+=`</div><div class="sech">// STORYBOARD</div>`;
+  (r.escenas||[]).forEach(s=>{
+    html+=`<div class="scene"><div class="stop"><div><span class="num">ESC ${pad(s.numero)}</span>${s.rol_estrategico?`<span class="role">// ${esc(s.rol_estrategico)}</span>`:""}<div class="sname">${esc(s.nombre)}</div></div><div style="text-align:right">${s.tiempo?`<span class="time">${esc(s.tiempo)}</span>`:""}${s.tipo_plano?`<br><span class="plano">${esc(s.tipo_plano)}</span>`:""}</div></div>`;
+    if(s.guion)html+=`<div class="script">${esc(s.guion)}</div>`;
+    if(s.opciones_visuales&&s.opciones_visuales.length){html+=`<div class="block"><div class="block-h">▦ Opciones visuales</div>`;s.opciones_visuales.forEach((o,j)=>html+=`<div class="opt"><span class="opt-n">${String.fromCharCode(65+j)}</span><span>${esc(o)}</span></div>`);html+=`</div>`;}
+    if(s.animacion)html+=`<div class="block"><div class="block-h">✶ Mockup de animación</div><div class="anim">${esc(s.animacion)}</div></div>`;
+    if(s.audio)html+=`<div class="block"><div class="block-h">♪ Audio</div><div class="audio">${esc(s.audio)}</div></div>`;
+    html+=`</div>`;
+  });
+  html+=`<div class="foot"><button class="redo" onclick="document.getElementById('gen').click()">↻ Generar otra versión</button></div></div>`;
+  document.getElementById("out").innerHTML=html;
+  document.getElementById("out").scrollIntoView({behavior:"smooth"});
+}
+</script>
+</body>
+</html>
